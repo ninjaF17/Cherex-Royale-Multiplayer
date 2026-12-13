@@ -1,0 +1,37 @@
+{
+  "name": "cherex-royale",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cherex Royale desktop build com multiplayer LAN host integrado para Radmin VPN",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win portable --x64"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.cherex.royale",
+    "productName": "Cherex Royale",
+    "asar": true,
+    "files": [
+      "electron/**/*",
+      "game/**/*",
+      "server/**/*",
+      "package.json",
+      "node_modules/ws/**/*"
+    ],
+    "win": {
+      "target": ["portable"],
+      "artifactName": "Cherex-Royale-${version}-Windows-Portable.${ext}"
+    },
+    "directories": {
+      "output": "release"
+    }
+  }
+}

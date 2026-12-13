@@ -1,0 +1,46 @@
+CHEREX ROYALE — MULTIPLAYER LAN / RADMIN VPN
+
+ESTA PASTA É O PROJETO PARA RECOMPILAÇÃO PELO GITHUB ACTIONS.
+Você NÃO precisa instalar Node.js no seu computador. O Node é usado somente no runner temporário do GitHub para montar o executável Electron.
+
+O QUE FOI FEITO
+- O host de rede fica EMBUTIDO no próprio executável do Cherex Royale.
+- Não existe um servidor separado para baixar, abrir ou manter.
+- O host inicia a sala dentro do jogo e escuta pela porta TCP 3000 em todas as interfaces de rede, incluindo a interface do Radmin VPN.
+- Os convidados conectam diretamente ao IP Radmin do computador host e usam o código da sala.
+- Limite de 8 jogadores; a partida começa quando pelo menos 2 jogadores clicarem em Jogar/Pronto.
+- O projeto mantém sincronização de posição, disparos, eventos de dano, boss, raio e granadas já integrados no HTML multiplayer.
+
+COMO RECOMPILAR
+1. Envie TODO o conteúdo desta pasta para a raiz do seu repositório GitHub (não envie apenas o index.html).
+2. Faça commit na branch main ou master.
+3. Abra a aba Actions do repositório.
+4. Execute “Build Cherex Royale Windows” (ou aguarde o build automático após o push).
+5. Abra a execução concluída e baixe o artefato “Cherex-Royale-Windows-Portable”.
+6. O arquivo .exe gerado é o jogo para você e seu amigo. Não precisa instalar Node.js.
+
+COMO JOGAR PELA RADMIN VPN
+NO COMPUTADOR HOST:
+1. Abra o Radmin VPN e entre na mesma rede que seu amigo.
+2. Abra Cherex Royale.exe.
+3. No menu do jogo, abra Multiplayer e clique em Criar sala.
+4. O jogo inicia o host integrado automaticamente. Não abra terminal nem servidor separado.
+5. Anote o código da sala e informe ao amigo.
+6. Se o Windows Firewall perguntar, permita o Cherex Royale em redes privadas.
+
+NO COMPUTADOR CONVIDADO:
+1. Entre na mesma rede do Radmin VPN.
+2. Abra o mesmo executável.
+3. Abra Multiplayer.
+4. Digite o IP Radmin do host no campo de IP (normalmente começa com 26.) e o código da sala.
+5. Clique em Entrar na sala.
+
+INÍCIO DA PARTIDA
+Com pelo menos dois jogadores na sala, cada jogador clica em Jogar para ficar pronto. Quando dois estiverem prontos, a partida começa. Máximo de oito jogadores.
+
+NOTAS TÉCNICAS
+- A conexão é LAN/VPN: o host do jogo recebe e retransmite o estado da sala. Não usa hospedagem externa, matchmaking na internet ou servidor dedicado.
+- O host integrado usa a porta 3000. Se essa porta estiver ocupada, feche a outra aplicação que a estiver usando.
+- Os dois computadores devem usar o mesmo build do jogo e estar na mesma rede Radmin.
+- O projeto precisa ser compilado como aplicativo desktop Electron; publicar apenas a página HTML no GitHub Pages não cria o executável.
+- O código atual ainda não oferece proteção antitrapaça/validação autoritativa de acertos. É uma implementação LAN para teste funcional entre amigos.
